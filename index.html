@@ -3,12 +3,25 @@
     <body>
         <h1>My To-Do List by Tawfeeq Hussain</h1>
 
-        <ul>
+        <ul id="taskList">
             <li>Learn React</li>
             <li>Build a project with React</li>
             <li>Update CV</li>
         </ul>
 
-        <button>Add Task</button>
+        <button id="">Add Task</button>
+
+        <script>
+            const list = document.getElementById("tasklist");
+            const button = document.getElementByID("addButton");
+
+            function addTask() {
+                const item = document.createElement("li");
+                item.textContent = "New Task";
+                list.appendChild(item);
+            }
+
+            button.addEventListener("Click", addTask);
+        </script>
     </body>
 </html>
