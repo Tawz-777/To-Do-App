@@ -7,17 +7,25 @@
         </ul>
 
         <button id="addButton">Add Task</button>
+        <input id="taskInput" placeholder="Type a Task">
 
         <script>
             const list = document.getElementById("tasklist");
             const button = document.getElementById("addButton");
-            let count = 0
+            const input = document.getElementById("taskInput");
 
             function addTask() {
-                count ++
+                const text = input.value;
+
+                if (text === ""){
+                    return;
+                }
+                
                 const item = document.createElement("li");
-                item.textContent = "Task" + count;
+                item.textContent = text;
                 list.appendChild(item);
+
+                input.value = "";
             }
 
             button.addEventListener("click", addTask);
